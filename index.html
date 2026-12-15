@@ -12,66 +12,88 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      position: relative;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 24px;
-      background: #fff7ed;
+      background-color: #fdf6ec;
       color: #1f2937;
-      overflow-x: hidden;
+      overflow: hidden;
+    }
+
+    /* Rotated background layer so the whole border fits a landscape laptop screen */
+    #bg-frame {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      transform: translate(-50%, -50%) rotate(90deg);
+      background-image: url("amo a mi novia.jpg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: -1;
+      pointer-events: none;
     }
 
     #top-prompt {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 700;
       text-align: center;
-      min-height: 2.2rem;
+      min-height: 2.4rem;
       margin-top: 12px;
+      z-index: 2;
     }
 
     #stage-area {
       position: relative;
       width: 100%;
-      max-width: 640px;
+      max-width: 720px;
       height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      gap: 24px;
+      z-index: 2;
     }
 
-    /* Moving character class */
     .character {
-      width: 180px;
+      width: 190px;
       height: auto;
-      position: relative;
-      transform: translateX(-320px); /* Starts off-screen to the left */
+      transform: translateX(-420px);
       transition: transform 0.9s ease-out;
-      cursor: pointer;
+      user-select: none;
     }
 
     .character.walked-in {
       transform: translateX(0px);
     }
 
-    /* Simple bounce/bob when excited ("yippee") */
     .yippee {
       animation: bounce 0.45s ease infinite alternate;
     }
 
     @keyframes bounce {
-      from { transform: translateY(0px); }
-      to   { transform: translateY(-14px); }
+      from {
+        transform: translateY(0px);
+      }
+      to {
+        transform: translateY(-16px);
+      }
     }
 
     .prop {
-      max-width: 160px;
+      max-width: 170px;
+      height: auto;
       display: none;
       cursor: pointer;
       transition: transform 0.25s ease;
+      user-select: none;
     }
 
     .prop.active {
@@ -80,46 +102,56 @@
 
     #birthday-card {
       display: none;
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
-      background: #ffffff;
-      border: 2px solid #f59e0b;
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #f472b6;
+      border-radius: 18px;
       padding: 24px;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
     }
 
     #birthday-card.show {
       display: block;
     }
 
+    #birthday-card h2 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
     #action-btn {
-      padding: 12px 24px;
+      padding: 12px 26px;
       font-size: 1rem;
       font-weight: 600;
       border: none;
       border-radius: 999px;
-      background: #ea580c;
-      color: white;
+      background: #ec4899;
+      color: #ffffff;
       cursor: pointer;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      z-index: 2;
+    }
+
+    #action-btn:hover {
+      background: #db2777;
     }
   </style>
 </head>
 <body>
+  <div id="bg-frame"></div>
 
   <div id="top-prompt">Click Start to begin!</div>
 
   <div id="stage-area">
-    <!-- Replace src with your own image filenames -->
-    <img id="char-img" class="character" src="me-walk.png" alt="Me walking in" />
+    <img id="char-img" class="character" src="me-walk.png" alt="Character" />
     <img id="cake-img" class="prop" src="cake-lit.png" alt="Birthday cake" />
     <img id="bag-img" class="prop" src="card-wrap.png" alt="Wrapped birthday card" />
 
     <div id="birthday-card">
       <h2>Happy Birthday!</h2>
-      <p id="card-message">Write your personal birthday message right here.</p>
+      <p id="card-message">Write your personal birthday message here.</p>
     </div>
   </div>
 
@@ -139,20 +171,20 @@
 
     btnEl.addEventListener("click", () => {
       if (step === 0) {
-        // Character walks in
+        // Step 1: Character walks in
         step = 1;
         charEl.classList.add("walked-in");
         promptEl.textContent = "Oh, it's your birthday!";
         btnEl.textContent = "Next";
       } else if (step === 1) {
-        // Pull out cake -> prompt to blow/tap candle
+        // Step 2: Pull out cake and prompt to blow/tap candle
         step = 2;
         charEl.src = "me-cake.png";
         cakeEl.classList.add("active");
         promptEl.textContent = "Blow the candle! (Tap the cake)";
         btnEl.style.display = "none";
       } else if (step === 3) {
-        // Pull out card/bag after yippee
+        // Step 4: Pull out bag/wrapped card after yippee
         step = 4;
         charEl.classList.remove("yippee");
         charEl.src = "me-bag.png";
@@ -173,7 +205,7 @@
         cakeEl.style.transform = "scale(1)";
         charEl.classList.add("yippee");
         promptEl.textContent = "Yippee!! Happy Birthday!";
-        btnEl.textContent = "See what else I brought";
+        btnEl.textContent = "Next";
         btnEl.style.display = "inline-block";
       }
     });
@@ -181,15 +213,15 @@
     bagEl.addEventListener("click", () => {
       if (step !== 4) return;
       wrapTaps++;
-      bagEl.style.transform = wrapTaps % 2 === 1 ? "rotate(-6deg)" : "rotate(6deg)";
+      bagEl.style.transform = wrapTaps % 2 === 1 ? "rotate(-7deg)" : "rotate(7deg)";
 
       if (wrapTaps >= 3) {
         bagEl.classList.remove("active");
         charEl.style.display = "none";
-        promptEl.textContent = "Your Birthday Card";
+        promptEl.textContent = "Happy Birthday!";
         cardEl.classList.add("show");
       }
     });
   </script>
 </body>
-</html>
+</html>[cite: 1]
