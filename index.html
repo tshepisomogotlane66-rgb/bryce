@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      background: #fff7ed;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    #top-prompt {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 2.2rem;
+      margin-top: 12px;
+    }
+
+    #stage-area {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Moving character class */
+    .character {
+      width: 180px;
+      height: auto;
+      position: relative;
+      transform: translateX(-320px); /* Starts off-screen to the left */
+      transition: transform 0.9s ease-out;
+      cursor: pointer;
+    }
+
+    .character.walked-in {
+      transform: translateX(0px);
+    }
+
+    /* Simple bounce/bob when excited ("yippee") */
+    .yippee {
+      animation: bounce 0.45s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-14px); }
+    }
+
+    .prop {
+      max-width: 160px;
+      display: none;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .prop.active {
+      display: block;
+    }
+
+    #birthday-card {
+      display: none;
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    #birthday-card.show {
+      display: block;
+    }
+
+    #action-btn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      background: #ea580c;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-prompt">Click Start to begin!</div>
+
+  <div id="stage-area">
+    <!-- Replace src with your own image filenames -->
+    <img id="char-img" class="character" src="me-walk.png" alt="Me walking in" />
+    <img id="cake-img" class="prop" src="cake-lit.png" alt="Birthday cake" />
+    <img id="bag-img" class="prop" src="card-wrap.png" alt="Wrapped birthday card" />
+
+    <div id="birthday-card">
+      <h2>Happy Birthday!</h2>
+      <p id="card-message">Write your personal birthday message right here.</p>
+    </div>
+  </div>
+
+  <button id="action-btn">Start</button>
+
+  <script>
+    let step = 0;
+    let candleTaps = 0;
+    let wrapTaps = 0;
+
+    const promptEl = document.getElementById("top-prompt");
+    const charEl = document.getElementById("char-img");
+    const cakeEl = document.getElementById("cake-img");
+    const bagEl = document.getElementById("bag-img");
+    const cardEl = document.getElementById("birthday-card");
+    const btnEl = document.getElementById("action-btn");
+
+    btnEl.addEventListener("click", () => {
+      if (step === 0) {
+        // Character walks in
+        step = 1;
+        charEl.classList.add("walked-in");
+        promptEl.textContent = "Oh, it's your birthday!";
+        btnEl.textContent = "Next";
+      } else if (step === 1) {
+        // Pull out cake -> prompt to blow/tap candle
+        step = 2;
+        charEl.src = "me-cake.png";
+        cakeEl.classList.add("active");
+        promptEl.textContent = "Blow the candle! (Tap the cake)";
+        btnEl.style.display = "none";
+      } else if (step === 3) {
+        // Pull out card/bag after yippee
+        step = 4;
+        charEl.classList.remove("yippee");
+        charEl.src = "me-bag.png";
+        cakeEl.classList.remove("active");
+        bagEl.classList.add("active");
+        promptEl.textContent = "Here's a card for you! Tap to rip it open.";
+      }
+    });
+
+    cakeEl.addEventListener("click", () => {
+      if (step !== 2) return;
+      candleTaps++;
+      cakeEl.style.transform = `scale(${1 + candleTaps * 0.04})`;
+
+      if (candleTaps >= 3) {
+        step = 3;
+        cakeEl.src = "cake-out.png";
+        cakeEl.style.transform = "scale(1)";
+        charEl.classList.add("yippee");
+        promptEl.textContent = "Yippee!! Happy Birthday!";
+        btnEl.textContent = "See what else I brought";
+        btnEl.style.display = "inline-block";
+      }
+    });
+
+    bagEl.addEventListener("click", () => {
+      if (step !== 4) return;
+      wrapTaps++;
+      bagEl.style.transform = wrapTaps % 2 === 1 ? "rotate(-6deg)" : "rotate(6deg)";
+
+      if (wrapTaps >= 3) {
+        bagEl.classList.remove("active");
+        charEl.style.display = "none";
+        promptEl.textContent = "Your Birthday Card";
+        cardEl.classList.add("show");
+      }
+    });
+  </script>
+</body>
+</html>
