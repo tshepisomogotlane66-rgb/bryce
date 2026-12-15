@@ -25,16 +25,16 @@
       overflow: hidden;
     }
 
-    /* Rotated background layer so the whole border fits a landscape laptop screen */
+    /* Rotated corner-to-corner background layer */
     #bg-frame {
       position: fixed;
       top: 50%;
       left: 50%;
       width: 100vh;
       height: 100vw;
-      transform: translate(-50%, -50%) rotate(90deg);
+      transform: translate(-50%, -50%) rotate(90deg) scale(1.28);
       background-image: url("amo a mi novia.jpg");
-      background-size: contain;
+      background-size: 100% 100%;
       background-repeat: no-repeat;
       background-position: center;
       z-index: -1;
@@ -224,4 +224,5 @@
     });
   </script>
 </body>
-</html>[cite: 1]
+</html>
+```[cite: 1, 2]
