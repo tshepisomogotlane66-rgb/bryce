@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bryce! ✨💿💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --pink-hot: #ff4fa3;
+      --pink-soft: #ffb3d9;
+      --pink-pale: #fff0f7;
+      --blue-y2k: #7bdff2;
+      --purple-y2k: #cdb4db;
+      --yellow-y2k: #fff3b0;
+      --ink: #2b193d;
+      --white: #ffffff;
+      --pixel-font: 'Silkscreen', monospace;
+      --bubbly-font: 'Fredoka', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--bubbly-font);
+      color: var(--ink);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 32%),
+        radial-gradient(circle at 82% 78%, rgba(123, 223, 242, 0.65) 0%, transparent 38%),
+        linear-gradient(135deg, #ffd6eb 0%, #e4c1f9 48%, #a9def9 100%);
+      position: relative;
+    }
+
+    /* Y2K Subtle Grid Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating Y2K Stickers Layer */
+    .y2k-deco-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .y2k-sticker {
+      position: fixed;
+      font-size: var(--sz, 2rem);
+      left: var(--lx, 10%);
+      top: var(--ly, 15%);
+      filter: drop-shadow(0 4px 6px rgba(43, 25, 61, 0.18));
+      animation: y2kFloat var(--dur, 4s) ease-in-out var(--del, 0s) infinite alternate;
+    }
+
+    @keyframes y2kFloat {
+      0% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      100% { transform: translateY(-12px) rotate(6deg) scale(1.08); }
+    }
+
+    /* Balloons Layer (Stage 2+) */
+    .balloons-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .balloon-item {
+      position: fixed;
+      bottom: -130px;
+      left: var(--bx, 20%);
+      width: 64px;
+      height: 78px;
+      border-radius: 50% 50% 48% 48%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85) 0%, var(--bcol, #ff70a6) 45%, rgba(0,0,0,0.12) 100%);
+      border: 2px solid var(--ink);
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,0.12), 0 6px 12px rgba(43,25,61,0.18);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: balloonRise var(--bdur, 7s) ease-in-out var(--bdel, 0s) infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .balloon-item::after {
+      content: "";
+      position: absolute;
+      bottom: -44px;
+      left: 50%;
+      width: 2px;
+      height: 44px;
+      background: var(--ink);
+      transform: translateX(-50%);
+    }
+
+    @keyframes balloonRise {
+      0% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-52vh) rotate(4deg); }
+      100% { transform: translateY(-118vh) rotate(-3deg); }
+    }
+
+    /* Top Y2K Birthday Banner */
+    .birthday-banner {
+      position: fixed;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 18;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe0f0 100%);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 10px 26px;
+      box-shadow: 0 6px 0 var(--ink), 0 12px 24px rgba(255, 79, 163, 0.35);
+      text-align: center;
+      transition: top 0.75s cubic-bezier(0.22, 1.35, 0.36, 1);
+      pointer-events: none;
+      width: min(92vw, 560px);
+    }
+
+    .birthday-banner.visible {
+      top: 16px;
+    }
+
+    .banner-tag {
+      font-family: var(--pixel-font);
+      font-size: 0.72rem;
+      color: var(--pink-hot);
+      letter-spacing: 1px;
+    }
+
+    .banner-title {
+      font-size: clamp(1.35rem, 3.6vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+      text-shadow: 2px 2px 0 #ffb3d9;
+    }
+
+    /* Main Stage Container */
+    .main-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 76px 16px 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Y2K Speech Bubble */
+    .speech-window {
+      width: min(92vw, 540px);
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      overflow: hidden;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .speech-window.hidden {
+      display: none;
+    }
+
+    .window-bar {
+      background: linear-gradient(90deg, #ff70a6 0%, #ff9770 50%, #ffd670 100%);
+      border-bottom: 3px solid var(--ink);
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--pixel-font);
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+
+    .speech-body {
+      padding: 16px 20px;
+      font-size: clamp(1.15rem, 2.7vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* Character Container */
+    .character-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-120vw);
+      transition: transform 0.85s cubic-bezier(0.22, 1.22, 0.36, 1);
+    }
+
+    .character-stage.entered {
+      transform: translateX(0);
+    }
+
+    .character-stage.hidden {
+      display: none;
+    }
+
+    .character-avatar {
+      width: clamp(165px, 28vw, 235px);
+      height: auto;
+      filter: drop-shadow(0 10px 14px rgba(43, 25, 61, 0.25));
+      animation: charBob 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes charBob {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    /* Interactive Cake + Candle (Stage 3) */
+    .cake-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -14px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .cake-box.active {
+      display: flex;
+    }
+
+    .candle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 14px;
+      position: relative;
+    }
+
+    .flame {
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 10px #ffbe0b);
+      animation: flameFlicker 0.35s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-4deg); }
+      100% { transform: scale(1.14) rotate(4deg); }
+    }
+
+    .candle-stick {
+      width: 14px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 5px,
+        #ff4fa3 5px,
+        #ff4fa3 10px
+      );
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+    }
+
+    .cake-tiers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -2px;
+    }
+
+    .cake-top {
+      width: 132px;
+      height: 36px;
+      background: linear-gradient(180deg, #fff0f7 0%, #ffb3d9 100%);
+      border: 3px solid var(--ink);
+      border-radius: 14px 14px 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 0.85rem;
+    }
+
+    .cake-bottom {
+      width: 172px;
+      height: 46px;
+      background: linear-gradient(180deg, #a9def9 0%, #7bdff2 100%);
+      border: 3px solid var(--ink);
+      border-top: none;
+      border-radius: 6px 6px 16px 16px;
+      box-shadow: 0 6px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel-font);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Birthday Card (Stage 4) */
+    .card-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: min(92vw, 460px);
+    }
+
+    .card-container.active {
+      display: flex;
+    }
+
+    .bday-card {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #fff0f7 100%);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 20px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .bday-card:hover {
+      transform: scale(1.02);
+    }
+
+    .card-header {
+      font-family: var(--pixel-font);
+      font-size: 0.8rem;
+      color: var(--pink-hot);
+      margin-bottom: 8px;
+    }
+
+    .card-message {
+      font-size: 1.15rem;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* Y2K Selfie Booth (Stage 5) */
+    .selfie-booth {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 6px 6px 0 var(--ink);
+      width: min(92vw, 430px);
+    }
+
+    .selfie-booth.active {
+      display: flex;
+    }
+
+    .booth-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #2b193d;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .booth-viewport video,
+    .booth-viewport img.uploaded-selfie,
+    .booth-viewport canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .booth-viewport video {
+      transform: scaleX(-1);
+    }
+
+    .booth-char-overlay {
+      position: absolute;
+      right: 4px;
+      bottom: 0;
+      width: 44%;
+      max-height: 85%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+
+    .booth-frame-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--pixel-font);
+      font-size: 0.65rem;
+      color: var(--pink-hot);
+      pointer-events: none;
+    }
+
+    .booth-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* Glossy Y2K Buttons */
+    .y2k-btn {
+      font-family: var(--bubbly-font);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: linear-gradient(180deg, #ff85c0 0%, #ff4fa3 100%);
+      color: var(--white);
+      text-shadow: 1px 1px 0 var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .y2k-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .y2k-btn.secondary {
+      background: linear-gradient(180deg, #ffffff 0%, #d8f3dc 100%);
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    .y2k-btn.blue {
+      background: linear-gradient(180deg, #a9def9 0%, #7bdff2 100%);
+      color: var(--ink);
+      text-shadow: none;
+    }
+
+    /* Pinned Bottom-Left Play Song Button */
+    #playSongBtn {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 9999;
+      display: inline-block;
+      pointer-events: auto;
+      font-family: var(--pixel-font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: linear-gradient(180deg, #ffffff 0%, #ffe0f0 100%);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="y2k-deco-layer" id="y2kDecoLayer" aria-hidden="true"></div>
+  <div class="balloons-layer" id="balloonsLayer"></div>
+
+  <header class="birthday-banner" id="birthdayBanner">
+    <div class="banner-tag">★ Y2K VIP BIRTHDAY EDITION ★</div>
+    <div class="banner-title">HAPPY BIRTHDAY BRYCE!! 🎂✨</div>
+  </header>
+
+  <main class="main-stage">
+    <!-- Dialogue Window -->
+    <section class="speech-window" id="speechWindow">
+      <div class="window-bar">
+        <span>tshepiso_buddy.exe</span>
+        <div class="window-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="speech-body" id="speechText">
+        oh Bryce... i heard Tshepiso missed your birthday, lets make it up to you!
+      </div>
+    </section>
+
+    <!-- Character + Cake -->
+    <section class="character-stage" id="characterStage">
+      <img id="characterImg" class="character-avatar" alt="Birthday host character" />
+
+      <div class="cake-box" id="cakeBox">
+        <button class="candle-btn" id="candleBtn" type="button" aria-label="Tap candle to blow it out">
+          <span class="flame" id="candleFlame">🔥</span>
+          <span class="candle-stick"></span>
+        </button>
+        <div class="cake-tiers">
+          <div class="cake-top">🍓 💖 🍓</div>
+          <div class="cake-bottom">BRYCE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Birthday Card (Stage 4) -->
+    <section class="card-container" id="cardContainer">
+      <div class="bday-card" id="bdayCard">
+        <div class="card-header">💌 A SPECIAL CARD FOR BRYCE 💌</div>
+        <div class="card-message" id="cardMessage"></div>
+      </div>
+    </section>
+
+    <!-- Birthday Selfie Booth (Stage 5) -->
+    <section class="selfie-booth" id="selfieBooth">
+      <div class="booth-viewport" id="boothViewport">
+        <video id="selfieVideo" autoplay playsinline muted></video>
+        <img id="uploadedSelfie" class="uploaded-selfie" style="display:none;" alt="Uploaded selfie" />
+        <canvas id="selfieCanvas" style="display:none;"></canvas>
+        <img id="boothCharOverlay" class="booth-char-overlay" alt="" />
+        <div class="booth-frame-tag">★ BRYCE'S BDAY 2026 ★</div>
+      </div>
+
+      <div class="booth-controls">
+        <button class="y2k-btn" id="snapBtn" type="button">Snap Selfie 📸</button>
+        <button class="y2k-btn blue" id="retakeBtn" type="button" style="display:none;">Retake 🔄</button>
+        <button class="y2k-btn secondary" id="saveSelfieBtn" type="button" style="display:none;">Save Selfie 💾</button>
+        <label class="y2k-btn secondary" style="cursor:pointer;">
+          Upload Photo 🖼️
+          <input type="file" id="uploadSelfieInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Primary Action Button -->
+    <button class="y2k-btn" id="nextStageBtn" type="button">Let's go!! ✨</button>
+  </main>
+
+  <button id="playSongBtn" type="button" style="display:inline-block;pointer-events:auto;z-index:9999;">Play Song</button>
+  <audio id="bgAudio" src="./song.mp3" loop preload="auto"></audio>
+
+  <script>
+    // ==========================================
+    // CUSTOMIZE MESSAGE & SONG START HERE
+    // ==========================================
+    const BIRTHDAY_CARD_TEXT =
+      "Happy Belated Birthday Bryce!! 🎉💖\n\n" +
+      "I am SO sorry I missed your birthday, you deserve the biggest celebration ever. " +
+      "Thank you for always being amazing—wishing you the best year ahead filled with good vibes, wins, and happiness!\n\n" +
+      "— Love, Tshepiso ✨";
+
+    // Set to 0 to play from the beginning, or any second timestamp (e.g., 45)
+    const SONG_START_SECONDS = 0;
+
+    // Optional custom character images in your repo root:
+    // Upload character.png (and optional character-cake.png), or it uses the built-in cute Y2K character!
+    const CHARACTER_DEFAULT_SRC = "./character.png";
+    const CHARACTER_CAKE_SRC = "./character-cake.png";
+
+    // Built-in cute Y2K character SVG fallback so the site works out-of-the-box
+    const FALLBACK_CHARACTER_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">
+          <defs>
+            <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b234a"/>
+              <stop offset="100%" stop-color="#1f1129"/>
+            </linearGradient>
+            <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff70a6"/>
+              <stop offset="100%" stop-color="#ff4fa3"/>
+            </linearGradient>
+          </defs>
+          <!-- Party Hat -->
+          <polygon points="120,8 92,58 148,58" fill="#7bdff2" stroke="#2b193d" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="120" cy="8" r="8" fill="#fff3b0" stroke="#2b193d" stroke-width="3"/>
+          <line x1="102" y1="40" x2="138" y2="40" stroke="#ff4fa3" stroke-width="4"/>
+          <!-- Hair Back -->
+          <circle cx="72" cy="96" r="26" fill="url(#hair)" stroke="#2b193d" stroke-width="4"/>
+          <circle cx="168" cy="96" r="26" fill="url(#hair)" stroke="#2b193d" stroke-width="4"/>
+          <rect x="68" y="64" width="104" height="110" rx="50" fill="url(#hair)" stroke="#2b193d" stroke-width="4"/>
+          <!-- Face -->
+          <circle cx="120" cy="112" r="46" fill="#ffd6ba" stroke="#2b193d" stroke-width="4"/>
+          <!-- Bangs -->
+          <path d="M76,102 Q96,72 120,88 Q144,72 164,102 Q152,66 120,66 Q88,66 76,102 Z" fill="url(#hair)" stroke="#2b193d" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="102" cy="112" r="6" fill="#2b193d"/>
+          <circle cx="138" cy="112" r="6" fill="#2b193d"/>
+          <circle cx="100" cy="110" r="2.2" fill="#ffffff"/>
+          <circle cx="136" cy="110" r="2.2" fill="#ffffff"/>
+          <!-- Blush -->
+          <ellipse cx="90" cy="123" rx="8" ry="4.5" fill="#ff85c0" opacity="0.75"/>
+          <ellipse cx="150" cy="123" rx="8" ry="4.5" fill="#ff85c0" opacity="0.75"/>
+          <!-- Smile -->
+          <path d="M110,126 Q120,136 130,126" fill="none" stroke="#2b193d" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Y2K Shirt -->
+          <path d="M76,166 Q120,154 164,166 L176,238 L64,238 Z" fill="url(#top)" stroke="#2b193d" stroke-width="4" stroke-linejoin="round"/>
+          <text x="120" y="206" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="18" fill="#ffffff">★ Y2K ★</text>
+          <!-- Hands -->
+          <circle cx="66" cy="196" r="14" fill="#ffd6ba" stroke="#2b193d" stroke-width="4"/>
+          <circle cx="174" cy="196" r="14" fill="#ffd6ba" stroke="#2b193d" stroke-width="4"/>
+        </svg>
+      `);
+
+    const y2kDecoLayer = document.getElementById('y2kDecoLayer');
+    const balloonsLayer = document.getElementById('balloonsLayer');
+    const birthdayBanner = document.getElementById('birthdayBanner');
+    const speechWindow = document.getElementById('speechWindow');
+    const speechText = document.getElementById('speechText');
+    const characterStage = document.getElementById('characterStage');
+    const characterImg = document.getElementById('characterImg');
+    const cakeBox = document.getElementById('cakeBox');
+    const candleBtn = document.getElementById('candleBtn');
+    const candleFlame = document.getElementById('candleFlame');
+    const cardContainer = document.getElementById('cardContainer');
+    const cardMessage = document.getElementById('cardMessage');
+    const selfieBooth = document.getElementById('selfieBooth');
+    const selfieVideo = document.getElementById('selfieVideo');
+    const uploadedSelfie = document.getElementById('uploadedSelfie');
+    const selfieCanvas = document.getElementById('selfieCanvas');
+    const boothCharOverlay = document.getElementById('boothCharOverlay');
+    const snapBtn = document.getElementById('snapBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const saveSelfieBtn = document.getElementById('saveSelfieBtn');
+    const uploadSelfieInput = document.getElementById('uploadSelfieInput');
+    const nextStageBtn = document.getElementById('nextStageBtn');
+    const playSongBtn = document.getElementById('playSongBtn');
+    const bgAudio = document.getElementById('bgAudio');
+
+    let currentStep = 1;
+    let candleTaps = 0;
+    const CANDLE_TAPS_NEEDED = 3;
+    let cameraStream = null;
+    let resolvedCharUrl = FALLBACK_CHARACTER_SVG;
+    let resolvedCakeCharUrl = FALLBACK_CHARACTER_SVG;
+
+    cardMessage.textContent = BIRTHDAY_CARD_TEXT;
+
+    // Load custom character PNG if uploaded, else fallback SVG
+    function resolveAsset(primaryUrl, fallbackUrl, onReady) {
+      const probe = new Image();
+      probe.onload = () => onReady(primaryUrl);
+      probe.onerror = () => onReady(fallbackUrl);
+      probe.src = primaryUrl;
+    }
+
+    resolveAsset(CHARACTER_DEFAULT_SRC, FALLBACK_CHARACTER_SVG, (url) => {
+      resolvedCharUrl = url;
+      characterImg.src = url;
+      boothCharOverlay.src = url;
+    });
+
+    resolveAsset(CHARACTER_CAKE_SRC, FALLBACK_CHARACTER_SVG, (url) => {
+      resolvedCakeCharUrl = url;
+    });
+
+    // Scatter Y2K Stickers
+    function initY2KStickers() {
+      const icons = ["💿", "🦋", "✨", "💖", "⭐", "🎀", "🌸", "💫"];
+      for (let i = 0; i < 16; i++) {
+        const span = document.createElement('span');
+        span.className = 'y2k-sticker';
+        span.textContent = icons[i % icons.length];
+        span.style.setProperty('--lx', (4 + Math.random() * 90).toFixed(1) + '%');
+        span.style.setProperty('--ly', (6 + Math.random() * 86).toFixed(1) + '%');
+        span.style.setProperty('--sz', (1.4 + Math.random() * 1.1).toFixed(2) + 'rem');
+        span.style.setProperty('--dur', (3.2 + Math.random() * 2.5).toFixed(2) + 's');
+        span.style.setProperty('--del', (i * 0.2).toFixed(2) + 's');
+        y2kDecoLayer.appendChild(span);
+      }
+    }
+
+    // Spawn Floating Y2K Balloons
+    function launchBalloons() {
+      balloonsLayer.innerHTML = '';
+      const colors = ['#ff70a6', '#7bdff2', '#cdb4db', '#ffd670', '#ff9770'];
+      for (let i = 0; i < 10; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon-item';
+        b.textContent = i % 2 === 0 ? '★' : '♡';
+        b.style.setProperty('--bx', (5 + i * 9 + Math.random() * 4).toFixed(1) + '%');
+        b.style.setProperty('--bcol', colors[i % colors.length]);
+        b.style.setProperty('--bdur', (6.5 + Math.random() * 3.5).toFixed(2) + 's');
+        b.style.setProperty('--bdel', (i * 0.45).toFixed(2) + 's');
+
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const rect = b.getBoundingClientRect();
+          confetti({
+            particleCount: 25,
+            spread: 55,
+            origin: {
+              x: (rect.left + rect.width / 2) / window.innerWidth,
+              y: (rect.top + rect.height / 2) / window.innerHeight
+            }
+          });
+          b.style.display = 'none';
+        });
+
+        balloonsLayer.appendChild(b);
+      }
+    }
+
+    // Candle Blow-Out Mechanic
+    candleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (currentStep !== 3 || candleTaps >= CANDLE_TAPS_NEEDED) return;
+
+      candleTaps++;
+      const remaining = CANDLE_TAPS_NEEDED - candleTaps;
+
+      if (remaining > 0) {
+        candleFlame.style.transform = `scale(${1 - candleTaps * 0.22})`;
+        speechText.textContent = `Keep blowing!! Tap the candle ${remaining} more time${remaining === 1 ? '' : 's'}! 💨`;
+      } else {
+        candleFlame.classList.add('out');
+        speechText.textContent = "YAYY!! Wish granted!! 🎉✨ I got a card for you next!";
+        confetti({
+          particleCount: 130,
+          spread: 85,
+          origin: { y: 0.55 }
+        });
+        nextStageBtn.style.display = 'inline-block';
+        nextStageBtn.textContent = "Open Birthday Card 💌";
+      }
+    });
+
+    // Camera & Selfie Booth
+    async function startSelfieCamera() {
+      selfieCanvas.style.display = 'none';
+      uploadedSelfie.style.display = 'none';
+      selfieVideo.style.display = 'block';
+      snapBtn.style.display = 'inline-block';
+      retakeBtn.style.display = 'none';
+      saveSelfieBtn.style.display = 'none';
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false
+        });
+        selfieVideo.srcObject = cameraStream;
+      } catch (err) {
+        console.warn('Camera unavailable, use Upload Photo:', err);
+        speechText.textContent = "No camera detected—tap 'Upload Photo 🖼️' to take your birthday selfie with me!";
+      }
+    }
+
+    function stopSelfieCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+    }
+
+    function renderCompositeSelfie(sourceEl, isMirrored) {
+      const w = 800;
+      const h = 600;
+      selfieCanvas.width = w;
+      selfieCanvas.height = h;
+      const ctx = selfieCanvas.getContext('2d');
+
+      // Background fill
+      ctx.fillStyle = '#2b193d';
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw Bryce's photo (cover fit)
+      const sw = sourceEl.videoWidth || sourceEl.naturalWidth || w;
+      const sh = sourceEl.videoHeight || sourceEl.naturalHeight || h;
+      const scale = Math.max(w / sw, h / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
+      const dx = (w - dw) / 2;
+      const dy = (h - dh) / 2;
+
+      ctx.save();
+      if (isMirrored) {
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(sourceEl, dx, dy, dw, dh);
+      ctx.restore();
+
+      // Draw Character Overlay on Right Side
+      const charW = w * 0.44;
+      const charAspect = (boothCharOverlay.naturalHeight || 260) / (boothCharOverlay.naturalWidth || 240);
+      const charH = Math.min(h * 0.85, charW * charAspect);
+      const finalCharW = charH / charAspect;
+      ctx.drawImage(boothCharOverlay, w - finalCharW - 10, h - charH, finalCharW, charH);
+
+      // Draw Y2K Top Badge
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = '#2b193d';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(18, 18, 290, 42, 21);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ff4fa3';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText("★ BRYCE'S BDAY 2026 ★", 34, 45);
+
+      // Draw Y2K Border
+      ctx.strokeStyle = '#ff4fa3';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(6, 6, w - 12, h - 12);
+
+      selfieVideo.style.display = 'none';
+      uploadedSelfie.style.display = 'none';
+      selfieCanvas.style.display = 'block';
+
+      snapBtn.style.display = 'none';
+      retakeBtn.style.display = 'inline-block';
+      saveSelfieBtn.style.display = 'inline-block';
+
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+    }
+
+    snapBtn.addEventListener('click', () => {
+      if (uploadedSelfie.style.display === 'block' && uploadedSelfie.src) {
+        renderCompositeSelfie(uploadedSelfie, false);
+      } else if (selfieVideo.readyState >= 2) {
+        renderCompositeSelfie(selfieVideo, true);
+      } else {
+        speechText.textContent = "Tap 'Upload Photo 🖼️' first or allow camera access to snap!";
+      }
+    });
+
+    uploadSelfieInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedSelfie.onload = () => {
+          stopSelfieCamera();
+          selfieVideo.style.display = 'none';
+          selfieCanvas.style.display = 'none';
+          uploadedSelfie.style.display = 'block';
+          renderCompositeSelfie(uploadedSelfie, false);
+        };
+        uploadedSelfie.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      startSelfieCamera();
+    });
+
+    saveSelfieBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'bryce-birthday-selfie.png';
+      link.href = selfieCanvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Stage Progression
+    function goToStep(step) {
+      currentStep = step;
+
+      if (step === 1) {
+        speechText.textContent = "oh Bryce... i heard Tshepiso missed your birthday, lets make it up to you!";
+        requestAnimationFrame(() => characterStage.classList.add('entered'));
+        nextStageBtn.textContent = "Make it up to me!! ✨";
+      } else if (step === 2) {
+        birthdayBanner.classList.add('visible');
+        launchBalloons();
+        confetti({ particleCount: 95, spread: 80, origin: { y: 0.45 } });
+        speechText.textContent = "SURPRISE!! Pop some balloons or click below for your birthday cake! 🎈💖";
+        nextStageBtn.textContent = "Bring out the cake! 🎂";
+      } else if (step === 3) {
+        characterImg.src = resolvedCakeCharUrl;
+        cakeBox.classList.add('active');
+        candleTaps = 0;
+        candleFlame.classList.remove('out');
+        candleFlame.style.transform = '';
+        speechText.textContent = "Make a wish Bryce!! Tap the candle flame 3 times to blow it out! 🕯️✨";
+        nextStageBtn.style.display = 'none';
+      } else if (step === 4) {
+        cakeBox.classList.remove('active');
+        characterImg.src = resolvedCharUrl;
+        cardContainer.classList.add('active');
+        speechText.textContent = "Here's a little birthday note from Tshepiso 💌";
+        nextStageBtn.style.display = 'inline-block';
+        nextStageBtn.textContent = "Take a Birthday Selfie! 📸";
+      } else if (step === 5) {
+        cardContainer.classList.remove('active');
+        characterStage.classList.add('hidden');
+        selfieBooth.classList.add('active');
+        speechText.textContent = "Strike a pose Bryce!! Let's take our Y2K birthday selfie! ✌️💖";
+        nextStageBtn.style.display = 'none';
+        startSelfieCamera();
+      }
+    }
+
+    nextStageBtn.addEventListener('click', () => {
+      if (currentStep < 5) {
+        goToStep(currentStep + 1);
+      }
+    });
+
+    // Foolproof Play Song / Pause Song Toggle
+    if (playSongBtn && bgAudio) {
+      bgAudio.addEventListener('error', () => {
+        console.warn('Audio playback error:', bgAudio.src);
+        playSongBtn.textContent = 'Play Song';
+      });
+
+      playSongBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgAudio.volume = 0.65;
+
+        const beginPlay = () => {
+          bgAudio.play().then(() => {
+            playSongBtn.textContent = 'Pause Song';
+          }).catch((err) => {
+            console.warn('Play failed:', err);
+            playSongBtn.textContent = 'Play Song';
+          });
+        };
+
+        if (!bgAudio.paused) {
+          bgAudio.pause();
+          playSongBtn.textContent = 'Play Song';
+          return;
+        }
+
+        if (SONG_START_SECONDS > 0) {
+          const seekAndPlay = () => {
+            const maxSeek = Number.isFinite(bgAudio.duration) && bgAudio.duration > 1
+              ? Math.max(0, bgAudio.duration - 0.5)
+              : SONG_START_SECONDS;
+            const target = Math.min(SONG_START_SECONDS, maxSeek);
+            if (Math.abs(bgAudio.currentTime - target) < 0.35) {
+              beginPlay();
+            } else {
+              bgAudio.addEventListener('seeked', beginPlay, { once: true });
+              bgAudio.currentTime = target;
+            }
+          };
+          if (bgAudio.readyState >= 1) {
+            seekAndPlay();
+          } else {
+            bgAudio.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+            bgAudio.load();
+          }
+        } else {
+          beginPlay();
+        }
+      });
+    }
+
+    initY2KStickers();
+    setTimeout(() => goToStep(1), 150);
+  </script>
+</body>
+</html>
